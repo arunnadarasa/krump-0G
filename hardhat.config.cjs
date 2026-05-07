@@ -20,7 +20,7 @@ module.exports = {
   networks: {
     zeroG: {
       url: process.env.OG_RPC_URL || "https://evmrpc-testnet.0g.ai",
-      chainId: 16601,
+      chainId: Number(process.env.OG_CHAIN_ID || 16602),
       accounts: process.env.DEPLOYER_PRIVATE_KEY
         ? [process.env.DEPLOYER_PRIVATE_KEY]
         : []

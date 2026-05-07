@@ -3,6 +3,7 @@ const path = require("path");
 const hre = require("hardhat");
 
 async function main() {
+  const chainId = Number(hre.network.config.chainId || 0);
   const [deployer] = await hre.ethers.getSigners();
   const balance = await hre.ethers.provider.getBalance(deployer.address);
 
@@ -28,7 +29,7 @@ async function main() {
     JSON.stringify(
       {
         address,
-        chainId: 16601,
+        chainId,
         deployedAt: new Date().toISOString(),
         txHash
       },
